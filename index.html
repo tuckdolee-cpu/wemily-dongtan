@@ -170,16 +170,18 @@
     border:1px solid var(--line);
     border-radius:16px;
     padding:15px 16px;
-    display:flex;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
     align-items:center;
-    justify-content:space-between;
-    gap:12px;
+    column-gap:12px;
+    row-gap:6px;
     background:#FBFCFE;
   }
   .price.featured{
-    border-color:#BBD0FF;
-    background:linear-gradient(160deg,#F3F7FF,#EDF2FF);
-    box-shadow:0 4px 14px rgba(27,75,216,.08);
+    border:2px solid var(--blue);
+    background:linear-gradient(160deg,#F3F7FF,#E8EFFF);
+    box-shadow:0 6px 18px rgba(27,75,216,.14);
+    padding:16px 16px 18px;
   }
   .p-tag{
     display:inline-block;
@@ -189,8 +191,40 @@
     background:var(--blue);
     border-radius:6px;
     padding:2px 7px;
-    margin-bottom:6px;
   }
+  .price .p-tag{
+    grid-column:1/-1;
+    justify-self:start;
+    margin-bottom:2px;
+  }
+  .price.featured .p-tag{
+    background:linear-gradient(135deg,#1B4BD8,#4B7BFF);
+    font-size:11.5px;
+    padding:3px 10px;
+    border-radius:999px;
+    letter-spacing:-.01em;
+  }
+  .p-desc{
+    grid-column:1/-1;
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--muted);
+    margin-top:1px;
+  }
+  .price.featured .p-desc{
+    color:#27457F;
+    font-weight:600;
+  }
+  .p-note{
+    margin-top:12px;
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--muted);
+    background:#F5F8FF;
+    border-radius:12px;
+    padding:10px 12px;
+  }
+  .p-note b{color:var(--blue-deep);font-weight:800;}
   .price h3{
     font-size:15.5px;
     font-weight:800;
@@ -213,6 +247,9 @@
     font-size:13px;
     font-weight:700;
     margin-left:1px;
+  }
+  .price.featured .p-amount{
+    font-size:23px;
   }
   .voucher{
     margin-top:14px;
@@ -473,8 +510,8 @@
     </a>
     <p class="hero-note">수업 중에는 전화를 받지 못할 수 있습니다.<br />문자를 남겨 주시면 순서대로 연락드립니다.</p>
     <ul class="chips">
+      <li>2:1 소그룹 · 주 2회 권장</li>
       <li>1:1 개별 지도</li>
-      <li>2:1 소그룹</li>
       <li class="y">꿈이든카드 신청 중</li>
     </ul>
     <ul class="quick">
@@ -490,12 +527,13 @@
     <p class="sub">2026년 11월 30일 시행 기준 · 월 단위 등록</p>
     <ul class="prices">
       <li class="price featured">
+        <span class="p-tag">추천 · 가장 권장하는 과정</span>
         <div>
-          <span class="p-tag">집중 지도</span>
-          <h3>1:1 개별수업</h3>
-          <p class="meta">주 1회 · 월 4회</p>
+          <h3>2:1 소그룹</h3>
+          <p class="meta">주 2회 · 월 8회</p>
         </div>
         <p class="p-amount">480,000<span>원</span></p>
+        <p class="p-desc">주 2회 반복으로 물 적응과 사회성을 함께 키우는 권장 과정 · 결석 시 보강 월 2회까지</p>
       </li>
       <li class="price">
         <div>
@@ -506,12 +544,14 @@
       </li>
       <li class="price">
         <div>
-          <h3>2:1 소그룹</h3>
-          <p class="meta">주 2회 · 월 8회</p>
+          <h3>1:1 개별수업</h3>
+          <p class="meta">주 1회 · 월 4회</p>
         </div>
         <p class="p-amount">480,000<span>원</span></p>
+        <p class="p-desc">물 공포가 크거나 1:1 집중 케어가 꼭 필요한 아이에게 맞춤</p>
       </li>
     </ul>
+    <p class="p-note">같은 <b>48만 원</b>이면 <b>2:1 주 2회(월 8회)</b>가 1:1 주 1회(월 4회)보다 물에 들어가는 횟수가 두 배입니다.</p>
 
     <div class="voucher">
       <p class="v-title"><span aria-hidden="true">🎟️</span> 경기도 꿈이든카드 (신청 중)</p>
